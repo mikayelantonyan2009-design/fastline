@@ -28,9 +28,12 @@ from pathlib import Path
 
 PORT = 20777
 HEADER_SIZE = 29           # PacketHeader size in the 2025 format
-LAPDATA_TRAILING = 2       # trailing bytes after the 22 car blocks in LapData
-NUM_CARS = 22
-TEL_STRIDE = 60            # CarTelemetryData size, stable in the 2025 format
+# F1 25 streams 24-car arrays (My Team / larger grids put the player at index
+# up to 23). Sizes verified against live packets: Motion 1349 = 29 + 24*55,
+# Telemetry 1352 = 29 + 24*55 + 3, LapData 1285 = 29 + 24*52 + 8.
+NUM_CARS = 24
+LAPDATA_TRAILING = 8       # trailing bytes after the 24 car blocks in LapData
+TEL_STRIDE = 55            # CarTelemetryData size in the 2025 (24-car) format
 RECV_TIMEOUT = 1.0         # so the loop can notice stop_event promptly
 
 CSV_HEADER = ["session_time", "frame", "lap", "lap_distance_m", "lap_time_ms",
@@ -88,6 +91,7 @@ class _Session:
         self.last_lap_num = 0
         self._warned_stride = False
         self._warned_other = False
+        self._warned_player = False
 
     def accept(self, h):
         """Return True if this packet belongs to the locked session."""
@@ -114,6 +118,25 @@ class _Session:
         self.log(f"New session -> logging to {path}")
         self.status.update(session_file=fname, message="Recording…")
 
+    def _player_in_range(self, h, length, stride):
+        """Guard against a header player index that points past this packet's
+        car array. The player car index is 255 in no-player packets (replays,
+        spectating) and can exceed NUM_CARS in some grid states; indexing with
+        it would read past the buffer and crash the recording."""
+        player = h["player"]
+        base = HEADER_SIZE + stride * player
+        if 0 <= player < NUM_CARS and base + stride <= length:
+            return True
+        if not self._warned_player:
+            self.log(f"Skipping packets with out-of-range player index "
+                     f"({player}); waiting for valid player telemetry.")
+            # logs are suppressed in the web recorder, so surface it in the UI too
+            self.status.update(message=f"Ignoring packets with player index "
+                                       f"{player} (expected 0-{NUM_CARS - 1}); "
+                                       f"recording valid telemetry only.")
+            self._warned_player = True
+        return False
+
     def on_lap_data(self, data, h):
         """Packet 2: lap number, distance, running lap time."""
         stride = (len(data) - HEADER_SIZE - LAPDATA_TRAILING) / NUM_CARS
@@ -122,6 +145,8 @@ class _Session:
                 self.log(f"WARNING: unexpected LapData size ({len(data)} bytes). "
                          "Game update may have changed the format.")
                 self._warned_stride = True
+            return
+        if not self._player_in_range(h, len(data), int(stride)):
             return
         base = HEADER_SIZE + int(stride) * h["player"]
         last_lap_ms = struct.unpack_from("<I", data, base + 0)[0]
@@ -143,6 +168,8 @@ class _Session:
     def on_telemetry(self, data, h):
         """Packet 6: speed, pedals, gear, RPM."""
         if self.writer is None:
+            return
+        if not self._player_in_range(h, len(data), TEL_STRIDE):
             return
         base = HEADER_SIZE + TEL_STRIDE * h["player"]
         speed, throttle, steer, brake, clutch, gear, rpm, drs = \

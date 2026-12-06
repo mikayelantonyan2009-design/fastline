@@ -78,13 +78,28 @@ SILVERSTONE_FRAC = {1: 0.0834, 2: 0.1168, 3: 0.1502, 4: 0.1874, 5: 0.2289,
                     11: 0.6417, 12: 0.6667, 13: 0.6917, 14: 0.7209, 15: 0.8711,
                     16: 0.9502, 17: 0.9625,
                     18: 0.9917}   # Silverstone (bacinger/f1-circuits GPS; recalibrate from laps)
+SPA_FRAC = {1: 0.062, 2: 0.1582, 3: 0.1707, 4: 0.1915, 5: 0.3505,
+            6: 0.3669, 7: 0.3877, 8: 0.4419, 9: 0.4668, 10: 0.5419,
+            11: 0.5878, 12: 0.6546, 13: 0.6795, 14: 0.7129, 15: 0.7462,
+            16: 0.8423, 17: 0.8842, 18: 0.9678,
+            19: 0.9755}   # Spa-Francorchamps (bacinger/f1-circuits GPS; recalibrate from laps)
+HUNGARY_FRAC = {1: 0.1378, 2: 0.2544, 3: 0.3001, 4: 0.4045, 5: 0.4628,
+                6: 0.5296, 7: 0.5542, 8: 0.5876, 9: 0.625, 10: 0.6709,
+                11: 0.7126, 12: 0.7878, 13: 0.8667,
+                14: 0.9374}   # Hungaroring (bacinger/f1-circuits GPS; recalibrate from laps)
+ZANDVOORT_FRAC = {1: 0.0876, 2: 0.1583, 3: 0.1792, 4: 0.2456, 5: 0.2916,
+                  6: 0.3291, 7: 0.4001, 8: 0.4752, 9: 0.5293, 10: 0.5875,
+                  11: 0.7211, 12: 0.7373, 13: 0.8205,
+                  14: 0.8955}   # Zandvoort (bacinger/f1-circuits GPS; recalibrate from laps)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
                         "bh-2002": BAHRAIN_FRAC, "sa-2021": SAUDI_FRAC,
                         "us-2022": MIAMI_FRAC, "it-1953": IMOLA_FRAC,
                         "es-2026": MADRING_FRAC, "mc-1929": MONACO_FRAC,
-                        "at-1969": AUSTRIA_FRAC, "gb-1948": SILVERSTONE_FRAC}
+                        "at-1969": AUSTRIA_FRAC, "gb-1948": SILVERSTONE_FRAC,
+                        "be-1925": SPA_FRAC, "hu-1986": HUNGARY_FRAC,
+                        "nl-1948": ZANDVOORT_FRAC}
 
 
 def corners_for(track):
