@@ -94,6 +94,11 @@ ZANDVOORT_FRAC = {1: 0.0876, 2: 0.1583, 3: 0.1792, 4: 0.2456, 5: 0.2916,
 MONZA_FRAC = {1: 0.1712, 2: 0.1829, 3: 0.2664, 4: 0.3832, 5: 0.3953,
               6: 0.4537, 7: 0.5079, 8: 0.6956, 9: 0.7122, 10: 0.7289,
               11: 0.9124}   # Monza (bacinger/f1-circuits GPS; recalibrate from laps)
+BAKU_FRAC = {1: 0.0376, 2: 0.096, 3: 0.2462, 4: 0.2961, 5: 0.3379,
+             6: 0.3544, 7: 0.3962, 8: 0.4417, 9: 0.4459, 10: 0.4495,
+             11: 0.4616, 12: 0.4738, 13: 0.5363, 14: 0.5739, 15: 0.6198,
+             16: 0.6781, 17: 0.7157, 18: 0.7533, 19: 0.7825,
+             20: 0.8411}   # Baku City Circuit (bacinger/f1-circuits GPS; recalibrate from laps)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
@@ -102,7 +107,8 @@ CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-2026": MADRING_FRAC, "mc-1929": MONACO_FRAC,
                         "at-1969": AUSTRIA_FRAC, "gb-1948": SILVERSTONE_FRAC,
                         "be-1925": SPA_FRAC, "hu-1986": HUNGARY_FRAC,
-                        "nl-1948": ZANDVOORT_FRAC, "it-1922": MONZA_FRAC}
+                        "nl-1948": ZANDVOORT_FRAC, "it-1922": MONZA_FRAC,
+                        "az-2016": BAKU_FRAC}
 
 
 def corners_for(track):
