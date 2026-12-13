@@ -104,6 +104,11 @@ SINGAPORE_FRAC = {1: 0.0837, 2: 0.1043, 3: 0.125, 4: 0.1543, 5: 0.2128,
                   11: 0.5707, 12: 0.5874, 13: 0.6288, 14: 0.7456, 15: 0.7874,
                   16: 0.8837, 17: 0.8956, 18: 0.9542,
                   19: 0.9791}   # Marina Bay (bacinger/f1-circuits GPS; recalibrate from laps)
+AUSTIN_FRAC = {1: 0.1208, 2: 0.1668, 3: 0.2086, 4: 0.2253, 5: 0.242,
+               6: 0.2628, 7: 0.3004, 8: 0.3212, 9: 0.3254, 10: 0.3754,
+               11: 0.4876, 12: 0.6839, 13: 0.7215, 14: 0.7462, 15: 0.7753,
+               16: 0.8167, 17: 0.825, 18: 0.8626, 19: 0.9127,
+               20: 0.9707}   # Circuit of the Americas (bacinger/f1-circuits GPS; recalibrate from laps)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
@@ -114,7 +119,8 @@ CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "be-1925": SPA_FRAC, "hu-1986": HUNGARY_FRAC,
                         "nl-1948": ZANDVOORT_FRAC, "it-1922": MONZA_FRAC,
                         "az-2016": BAKU_FRAC,
-                        "sg-2008": SINGAPORE_FRAC}
+                        "sg-2008": SINGAPORE_FRAC,
+                        "us-2012": AUSTIN_FRAC}
 
 
 def corners_for(track):
