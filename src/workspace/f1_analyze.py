@@ -109,6 +109,10 @@ AUSTIN_FRAC = {1: 0.1208, 2: 0.1668, 3: 0.2086, 4: 0.2253, 5: 0.242,
                11: 0.4876, 12: 0.6839, 13: 0.7215, 14: 0.7462, 15: 0.7753,
                16: 0.8167, 17: 0.825, 18: 0.8626, 19: 0.9127,
                20: 0.9707}   # Circuit of the Americas (bacinger/f1-circuits GPS; recalibrate from laps)
+MEXICO_FRAC = {1: 0.28, 2: 0.3006, 3: 0.313, 4: 0.4675, 5: 0.4923,
+               6: 0.5334, 7: 0.6086, 8: 0.6336, 9: 0.6544, 10: 0.6961,
+               11: 0.717, 12: 0.8465, 13: 0.892, 14: 0.8755, 15: 0.9084,
+               16: 0.9333, 17: 0.9624}   # Hermanos Rodriguez (bacinger/f1-circuits GPS; recalibrate from laps)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
@@ -120,7 +124,8 @@ CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "nl-1948": ZANDVOORT_FRAC, "it-1922": MONZA_FRAC,
                         "az-2016": BAKU_FRAC,
                         "sg-2008": SINGAPORE_FRAC,
-                        "us-2012": AUSTIN_FRAC}
+                        "us-2012": AUSTIN_FRAC,
+                        "mx-1962": MEXICO_FRAC}
 
 
 def corners_for(track):
