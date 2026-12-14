@@ -113,7 +113,7 @@ MEXICO_FRAC = {1: 0.28, 2: 0.3006, 3: 0.313, 4: 0.4675, 5: 0.4923,
                6: 0.5334, 7: 0.6086, 8: 0.6336, 9: 0.6544, 10: 0.6961,
                11: 0.717, 12: 0.8465, 13: 0.892, 14: 0.8755, 15: 0.9084,
                16: 0.9333, 17: 0.9624}   # Hermanos Rodriguez (bacinger/f1-circuits GPS; recalibrate from laps)
-VEGAS_FRAC = {1: 0.0375, 2: 0.0542, 3: 0.075, 4: 0.1, 5: 0.2625, 6: 0.3208, 7: 0.3375, 8: 0.35, 9: 0.3625, 10: 0.4333, 11: 0.475, 12: 0.5125, 13: 0.6375, 14: 0.825, 15: 0.8625, 16: 0.875, 17: 0.9875}   # Las Vegas Street Circuit (rebuilt from F1.com reference centerline, axis-snapped straights)
+VEGAS_FRAC = {1: 0.0833, 2: 0.1292, 3: 0.15, 4: 0.1667, 5: 0.3125, 6: 0.3625, 7: 0.3917, 8: 0.4, 9: 0.4208, 10: 0.4958, 11: 0.5458, 12: 0.5708, 13: 0.6667, 14: 0.875, 15: 0.8833, 16: 0.9125, 17: 0.9833}   # Las Vegas Street Circuit (bacinger/f1-circuits GPS, ICP-aligned to reference)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
