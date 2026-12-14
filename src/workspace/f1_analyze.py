@@ -113,6 +113,7 @@ MEXICO_FRAC = {1: 0.28, 2: 0.3006, 3: 0.313, 4: 0.4675, 5: 0.4923,
                6: 0.5334, 7: 0.6086, 8: 0.6336, 9: 0.6544, 10: 0.6961,
                11: 0.717, 12: 0.8465, 13: 0.892, 14: 0.8755, 15: 0.9084,
                16: 0.9333, 17: 0.9624}   # Hermanos Rodriguez (bacinger/f1-circuits GPS; recalibrate from laps)
+VEGAS_FRAC = {1: 0.0416, 2: 0.0597, 3: 0.0927, 4: 0.1179, 5: 0.2668, 6: 0.3168, 7: 0.3446, 8: 0.3531, 9: 0.3736, 10: 0.4463, 11: 0.4975, 12: 0.5295, 13: 0.6236, 14: 0.8451, 15: 0.8528, 16: 0.8698, 17: 0.983}   # Las Vegas Street Circuit (reconstructed: traced corners + snapped straights)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
@@ -125,7 +126,8 @@ CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "az-2016": BAKU_FRAC,
                         "sg-2008": SINGAPORE_FRAC,
                         "us-2012": AUSTIN_FRAC,
-                        "mx-1962": MEXICO_FRAC}
+                        "mx-1962": MEXICO_FRAC,
+                        "us-2023": VEGAS_FRAC}
 
 
 def corners_for(track):
