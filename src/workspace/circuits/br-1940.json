@@ -1112,15 +1112,15 @@
       }
     ],
     "sectors": {
-      "sector1_end": 75,
-      "sector2_end": 191
+      "sector1_end": 72,
+      "sector2_end": 189
     }
   },
   "overlays": {
     "speed_trap": 12,
     "drs_detection": [
       23,
-      210
+      208
     ]
   }
 }
