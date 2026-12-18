@@ -18,11 +18,13 @@ import struct
 import time
 from dataclasses import dataclass
 
-from .f1_logger import PORT, HEADER_SIZE, NUM_CARS, TEL_STRIDE
+from .f1_logger import (PORT, HEADER_SIZE, NUM_CARS, TEL_STRIDE,
+                        LAPDATA_TRAILING)
 
 # LapData: pick any per-car stride >= 34 that keeps the packet an integer size.
+# The trailing byte count must match the logger so it derives the same stride.
 LAP_STRIDE = 57
-LAP_PACKET_LEN = HEADER_SIZE + LAP_STRIDE * NUM_CARS + 2   # +2 trailing bytes
+LAP_PACKET_LEN = HEADER_SIZE + LAP_STRIDE * NUM_CARS + LAPDATA_TRAILING
 TEL_PACKET_LEN = HEADER_SIZE + TEL_STRIDE * NUM_CARS
 
 TRACK_LEN_M = 5000.0      # synthetic lap length
