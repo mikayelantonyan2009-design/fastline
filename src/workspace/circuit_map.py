@@ -164,10 +164,13 @@ def _annotate(ax, P, circuit):
                                             ec="0.6", lw=0.6))
 
     ov = circuit.get("overlays", {})
+    def _pt(i):  # support fractional indices (e.g. 197.6) by interpolating
+        f = int(np.floor(i)); t = i - f
+        return P[f % n] * (1 - t) + P[(f + 1) % n] * t
     if "speed_trap" in ov:
-        ax.plot(*P[ov["speed_trap"] % n], "o", color="#e83ab4", ms=8, zorder=6)
+        ax.plot(*_pt(ov["speed_trap"]), "o", color="#e83ab4", ms=8, zorder=6)
     for i in ov.get("drs_detection", []):
-        ax.plot(*P[i % n], "o", color="#39d353", ms=8, zorder=6)
+        ax.plot(*_pt(i), "o", color="#39d353", ms=8, zorder=6)
 
 
 def render_map(circuit, lap_df=None, channel=None, lap_label=None, size=(1000, 640)):
