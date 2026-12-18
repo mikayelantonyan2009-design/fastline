@@ -1045,10 +1045,10 @@
     }
   },
   "overlays": {
-    "speed_trap": 201,
+    "speed_trap": 202,
     "drs_detection": [
-      16,
-      153
+      17,
+      154
     ]
   }
 }
