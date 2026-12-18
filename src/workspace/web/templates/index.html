@@ -852,7 +852,8 @@ $("#analyzeBtn").onclick = () => {
     const dot=(i,fill)=>{ const f=Math.floor(i),t=i-f,p0=Q[((f%N)+N)%N],p1=Q[(((f+1)%N)+N)%N];
       const x=p0[0]+(p1[0]-p0[0])*t,y=p0[1]+(p1[1]-p0[1])*t; ctx.beginPath(); ctx.arc(x,y,4.5,0,7);
       ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle="#0d1117"; ctx.lineWidth=1.4; ctx.stroke(); };
-    const ring=(i,col)=>{ const p=Q[((i%N)+N)%N]; ctx.beginPath(); ctx.arc(p[0],p[1],5,0,7);
+    const ring=(i,col)=>{ const f=Math.floor(i),t=i-f,p0=Q[((f%N)+N)%N],p1=Q[(((f+1)%N)+N)%N];
+      const x=p0[0]+(p1[0]-p0[0])*t,y=p0[1]+(p1[1]-p0[1])*t; ctx.beginPath(); ctx.arc(x,y,5,0,7);
       ctx.lineWidth=2.4; ctx.strokeStyle=col; ctx.stroke(); };
     (ov.drsDet||[]).forEach(i=>dot(i,"#39d353"));
     if(ov.otDet!=null) dot(ov.otDet,"#39d353");     // overtake detection (filled)
