@@ -539,8 +539,8 @@
       588
     ],
     [
-      897,
-      584
+      900,
+      586
     ],
     [
       904,
@@ -1036,8 +1036,8 @@
       }
     ],
     "sectors": {
-      "sector1_end": 58,
-      "sector2_end": 128
+      "sector1_end": 57,
+      "sector2_end": 129
     }
   },
   "overlays": {
