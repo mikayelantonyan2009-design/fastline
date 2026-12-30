@@ -66,12 +66,70 @@ MADRING_FRAC = {1: 0.0875, 2: 0.1, 3: 0.1208, 4: 0.2208, 5: 0.2833, 6: 0.2917,
                 13: 0.5958, 14: 0.65, 15: 0.6958, 16: 0.7292, 17: 0.7417, 18: 0.7875,
                 19: 0.8208, 20: 0.8875, 21: 0.9167,
                 22: 0.9708}   # Madring (rough; recalibrate from laps)
+MONACO_FRAC = {1: 0.0793, 2: 0.2005, 3: 0.2506, 4: 0.2881, 5: 0.359, 6: 0.4332,
+               7: 0.4374, 8: 0.4456, 9: 0.5291, 10: 0.6377, 11: 0.6502, 12: 0.7252,
+               13: 0.7794, 14: 0.7877, 15: 0.8253, 16: 0.8293, 17: 0.8626,
+               18: 0.8917, 19: 0.9166}   # Monaco (bacinger/f1-circuits GPS; recalibrate from laps)
+AUSTRIA_FRAC = {1: 0.0773, 2: 0.2274, 3: 0.291, 4: 0.4817, 5: 0.5226, 6: 0.6044,
+                7: 0.6726, 8: 0.718, 9: 0.8454,
+                10: 0.8954}   # Red Bull Ring (bacinger/f1-circuits GPS; recalibrate from laps)
+SILVERSTONE_FRAC = {1: 0.0834, 2: 0.1168, 3: 0.1502, 4: 0.1874, 5: 0.2289,
+                    6: 0.3416, 7: 0.3831, 8: 0.4414, 9: 0.5291, 10: 0.6208,
+                    11: 0.6417, 12: 0.6667, 13: 0.6917, 14: 0.7209, 15: 0.8711,
+                    16: 0.9502, 17: 0.9625,
+                    18: 0.9917}   # Silverstone (bacinger/f1-circuits GPS; recalibrate from laps)
+SPA_FRAC = {1: 0.062, 2: 0.1582, 3: 0.1707, 4: 0.1915, 5: 0.3505,
+            6: 0.3669, 7: 0.3877, 8: 0.4419, 9: 0.4668, 10: 0.5419,
+            11: 0.5878, 12: 0.6546, 13: 0.6795, 14: 0.7129, 15: 0.7462,
+            16: 0.8423, 17: 0.8842, 18: 0.9678,
+            19: 0.9755}   # Spa-Francorchamps (bacinger/f1-circuits GPS; recalibrate from laps)
+HUNGARY_FRAC = {1: 0.1378, 2: 0.2544, 3: 0.3001, 4: 0.4045, 5: 0.4628,
+                6: 0.5296, 7: 0.5542, 8: 0.5876, 9: 0.625, 10: 0.6709,
+                11: 0.7126, 12: 0.7878, 13: 0.8667,
+                14: 0.9374}   # Hungaroring (bacinger/f1-circuits GPS; recalibrate from laps)
+ZANDVOORT_FRAC = {1: 0.0876, 2: 0.1583, 3: 0.1792, 4: 0.2456, 5: 0.2916,
+                  6: 0.3291, 7: 0.4001, 8: 0.4752, 9: 0.5293, 10: 0.5875,
+                  11: 0.7211, 12: 0.7373, 13: 0.8205,
+                  14: 0.8955}   # Zandvoort (bacinger/f1-circuits GPS; recalibrate from laps)
+MONZA_FRAC = {1: 0.1712, 2: 0.1829, 3: 0.2664, 4: 0.3832, 5: 0.3953,
+              6: 0.4537, 7: 0.5079, 8: 0.6956, 9: 0.7122, 10: 0.7289,
+              11: 0.9124}   # Monza (bacinger/f1-circuits GPS; recalibrate from laps)
+BAKU_FRAC = {1: 0.0376, 2: 0.096, 3: 0.2462, 4: 0.2961, 5: 0.3379,
+             6: 0.3544, 7: 0.3962, 8: 0.4417, 9: 0.4459, 10: 0.4495,
+             11: 0.4616, 12: 0.4738, 13: 0.5363, 14: 0.5739, 15: 0.6198,
+             16: 0.6781, 17: 0.7157, 18: 0.7533, 19: 0.7825,
+             20: 0.8411}   # Baku City Circuit (bacinger/f1-circuits GPS; recalibrate from laps)
+SINGAPORE_FRAC = {1: 0.0837, 2: 0.1043, 3: 0.125, 4: 0.1543, 5: 0.2128,
+                  6: 0.2964, 7: 0.3675, 8: 0.4007, 9: 0.4503, 10: 0.538,
+                  11: 0.5707, 12: 0.5874, 13: 0.6288, 14: 0.7456, 15: 0.7874,
+                  16: 0.8837, 17: 0.8956, 18: 0.9542,
+                  19: 0.9791}   # Marina Bay (bacinger/f1-circuits GPS; recalibrate from laps)
+AUSTIN_FRAC = {1: 0.1208, 2: 0.1668, 3: 0.2086, 4: 0.2253, 5: 0.242,
+               6: 0.2628, 7: 0.3004, 8: 0.3212, 9: 0.3254, 10: 0.3754,
+               11: 0.4876, 12: 0.6839, 13: 0.7215, 14: 0.7462, 15: 0.7753,
+               16: 0.8167, 17: 0.825, 18: 0.8626, 19: 0.9127,
+               20: 0.9707}   # Circuit of the Americas (bacinger/f1-circuits GPS; recalibrate from laps)
+VEGAS_FRAC = {1: 0.0458, 2: 0.0583, 3: 0.0917, 4: 0.1167, 5: 0.275, 6: 0.325, 7: 0.35, 8: 0.3625, 9: 0.3833, 10: 0.4583, 11: 0.5083, 12: 0.5375, 13: 0.6333, 14: 0.8542, 15: 0.8625, 16: 0.875, 17: 0.9875}   # Las Vegas (GPS ICP, cross-section-centred onto reference ribbon)
+QATAR_FRAC = {1: 0.1167, 2: 0.175, 3: 0.2167, 4: 0.2917, 5: 0.3208, 6: 0.3792, 7: 0.4542, 8: 0.4917, 9: 0.5167, 10: 0.5583, 11: 0.5917, 12: 0.675, 13: 0.7083, 14: 0.7458, 15: 0.8083, 16: 0.8917}   # Lusail (bacinger/f1-circuits GPS, ICP-aligned to reference)
+MEXICO_FRAC = {1: 0.28, 2: 0.3006, 3: 0.313, 4: 0.4675, 5: 0.4923,
+               6: 0.5334, 7: 0.6086, 8: 0.6336, 9: 0.6544, 10: 0.6961,
+               11: 0.717, 12: 0.8465, 13: 0.892, 14: 0.8755, 15: 0.9084,
+               16: 0.9333, 17: 0.9624}   # Hermanos Rodriguez (bacinger/f1-circuits GPS; recalibrate from laps)
 CORNER_FRAC_BY_TRACK = {"br-1940": CORNER_FRAC, "ae-2009": YAS_FRAC,
                         "es-1991": BARCA_FRAC, "au-1953": MELB_FRAC,
                         "cn-2004": SHANGHAI_FRAC, "jp-1962": SUZUKA_FRAC,
                         "bh-2002": BAHRAIN_FRAC, "sa-2021": SAUDI_FRAC,
                         "us-2022": MIAMI_FRAC, "it-1953": IMOLA_FRAC,
-                        "es-2026": MADRING_FRAC}
+                        "es-2026": MADRING_FRAC, "mc-1929": MONACO_FRAC,
+                        "at-1969": AUSTRIA_FRAC, "gb-1948": SILVERSTONE_FRAC,
+                        "be-1925": SPA_FRAC, "hu-1986": HUNGARY_FRAC,
+                        "nl-1948": ZANDVOORT_FRAC, "it-1922": MONZA_FRAC,
+                        "az-2016": BAKU_FRAC,
+                        "sg-2008": SINGAPORE_FRAC,
+                        "us-2012": AUSTIN_FRAC,
+                        "mx-1962": MEXICO_FRAC,
+                        "qa-2004": QATAR_FRAC,
+                        "us-2023": VEGAS_FRAC}
 
 
 def corners_for(track):

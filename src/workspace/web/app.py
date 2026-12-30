@@ -317,9 +317,11 @@ def create_app():
 def main():
     app = create_app()
     port = int(os.environ.get("WORKSPACE_WEB_PORT", 5000))
-    print(f"F1 telemetry web UI -> http://127.0.0.1:{port}")
+    host = os.environ.get("WORKSPACE_WEB_HOST", "127.0.0.1")
+    shown = host if host != "0.0.0.0" else "<this-machine-ip>"
+    print(f"F1 telemetry web UI -> http://{shown}:{port}")
     print(f"Sessions dir: {sessions_dir()}")
-    app.run(host="127.0.0.1", port=port, debug=False)
+    app.run(host=host, port=port, debug=False)
 
 
 if __name__ == "__main__":
