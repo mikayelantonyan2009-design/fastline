@@ -40,7 +40,7 @@ SUZUKA_FRAC = {1: 0.1231, 2: 0.1462, 3: 0.1923, 4: 0.2115, 5: 0.2423,
                11: 0.5077, 12: 0.5692, 13: 0.6615, 14: 0.6885, 15: 0.8615,
                16: 0.9325, 17: 0.9423, 18: 0.9577}   # Suzuka (telemetry-nudged)
 BAHRAIN_FRAC = {1: 0.1417, 2: 0.1625, 3: 0.1833, 4: 0.2917, 5: 0.3583, 6: 0.3667, 7: 0.3917, 8: 0.425, 9: 0.4917, 10: 0.5125, 11: 0.6458, 12: 0.7167, 13: 0.7708, 14: 0.9083, 15: 0.9333}   # Bahrain (rough; recalibrate)
-SAUDI_FRAC = {1: 0.0833, 2: 0.0917, 3: 0.1208, 4: 0.1708, 5: 0.1875, 6: 0.2167, 7: 0.2292, 8: 0.2375, 9: 0.2667, 10: 0.2833, 11: 0.2917, 12: 0.3167, 13: 0.375, 14: 0.4458, 15: 0.4917, 16: 0.5042, 17: 0.525, 18: 0.5458, 19: 0.5875, 20: 0.6208, 21: 0.6625, 22: 0.7042, 23: 0.7208, 24: 0.7375, 25: 0.7875, 26: 0.8542, 27: 0.9083}   # Jeddah (rough; recalibrate from laps)
+SAUDI_FRAC = {1: 0.0833, 2: 0.0917, 3: 0.1208, 4: 0.1708, 5: 0.1875, 6: 0.2167, 7: 0.2292, 8: 0.233, 9: 0.2667, 10: 0.2833, 11: 0.2917, 12: 0.3167, 13: 0.398, 14: 0.4458, 15: 0.4917, 16: 0.5042, 17: 0.525, 18: 0.5458, 19: 0.5875, 20: 0.6208, 21: 0.6625, 22: 0.7042, 23: 0.7208, 24: 0.7375, 25: 0.7875, 26: 0.8542, 27: 0.9083}   # Jeddah (rough; recalibrate from laps)
 MIAMI_FRAC = {1: 0.0833, 2: 0.1, 3: 0.1208, 4: 0.225, 5: 0.25, 6: 0.275,
               7: 0.3167, 8: 0.3333, 9: 0.4125, 10: 0.4833, 11: 0.5875, 12: 0.6125,
               13: 0.6417, 14: 0.6542, 15: 0.6667, 16: 0.6792, 17: 0.9167,
@@ -289,13 +289,26 @@ def build_figure(sources, laps, colors=DEFAULT_COLORS, corners=None, labels=None
     for _, frac in items:
         for a in ax:
             a.axvline(frac * track_len, color="0.5", lw=0.6, ls=(0, (3, 3)), alpha=0.35)
+    # place T# labels near their lines, resolving overlaps with minimal movement
+    # (L2 isotonic / PAVA) so a crowded cluster stays centred on its corners instead
+    # of every label sliding right off the one before it.
     min_sep = track_len * 0.011           # smallest gap between adjacent labels
-    last_x = -1e9
-    for turn, frac in items:
-        x = max(frac * track_len, last_x + min_sep)
-        ax[0].annotate(f"T{turn}", xy=(x, 1.02), xycoords=("data", "axes fraction"),
+    xs = [frac * track_len for _, frac in items]
+    w = [x - i * min_sep for i, x in enumerate(xs)]
+    blocks = []                           # [sum, count, mean]
+    for v in w:
+        blocks.append([v, 1, v])
+        while len(blocks) > 1 and blocks[-2][2] > blocks[-1][2]:
+            b = blocks.pop(); a = blocks.pop()
+            s, n = a[0] + b[0], a[1] + b[1]
+            blocks.append([s, n, s / n])
+    z = []
+    for b in blocks:
+        z.extend([b[2]] * b[1])
+    for i, (turn, _) in enumerate(items):
+        ax[0].annotate(f"T{turn}", xy=(z[i] + i * min_sep, 1.02),
+                       xycoords=("data", "axes fraction"),
                        ha="center", va="bottom", fontsize=7, color="0.4")
-        last_x = x
     fig.tight_layout()
     return fig, {"net_delta": net}
 
