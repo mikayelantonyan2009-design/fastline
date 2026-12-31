@@ -997,8 +997,13 @@ $("#analyzeBtn").onclick = () => {
       ctx.beginPath(); ctx.moveTo(x,padT); ctx.lineTo(x,plotBot); ctx.stroke(); });
     ctx.globalAlpha=1; ctx.setLineDash([]);
     ctx.fillStyle=css("--muted"); ctx.textAlign="center";
-    let lastLx=-1e9;
-    CORNERS.forEach(c=>{ const lx=Math.max(X(c.idx), lastLx+21); ctx.fillText("T"+c.t, lx, 4); lastLx=lx; });
+    // place T# labels near their lines, resolving overlaps with minimal movement
+    // (L2 isotonic / PAVA) so a crowded cluster stays centred on its corners instead
+    // of every label sliding right off the one before it.
+    const _gap=21, _xs=CORNERS.map(c=>X(c.idx)), _w=_xs.map((x,i)=>x-i*_gap), _blk=[];
+    _w.forEach(v=>{ _blk.push([v,1,v]); while(_blk.length>1 && _blk[_blk.length-2][2]>_blk[_blk.length-1][2]){ const b=_blk.pop(),a=_blk.pop(),sm=a[0]+b[0],ct=a[1]+b[1]; _blk.push([sm,ct,sm/ct]); } });
+    const _z=[]; _blk.forEach(b=>{ for(let k=0;k<b[1];k++) _z.push(b[2]); });
+    CORNERS.forEach((c,i)=>ctx.fillText("T"+c.t, _z[i]+i*_gap, 4));
     sg={X, padL, gw, top:padT, bot:plotBot};
   }
 

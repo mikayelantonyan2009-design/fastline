@@ -289,13 +289,26 @@ def build_figure(sources, laps, colors=DEFAULT_COLORS, corners=None, labels=None
     for _, frac in items:
         for a in ax:
             a.axvline(frac * track_len, color="0.5", lw=0.6, ls=(0, (3, 3)), alpha=0.35)
+    # place T# labels near their lines, resolving overlaps with minimal movement
+    # (L2 isotonic / PAVA) so a crowded cluster stays centred on its corners instead
+    # of every label sliding right off the one before it.
     min_sep = track_len * 0.011           # smallest gap between adjacent labels
-    last_x = -1e9
-    for turn, frac in items:
-        x = max(frac * track_len, last_x + min_sep)
-        ax[0].annotate(f"T{turn}", xy=(x, 1.02), xycoords=("data", "axes fraction"),
+    xs = [frac * track_len for _, frac in items]
+    w = [x - i * min_sep for i, x in enumerate(xs)]
+    blocks = []                           # [sum, count, mean]
+    for v in w:
+        blocks.append([v, 1, v])
+        while len(blocks) > 1 and blocks[-2][2] > blocks[-1][2]:
+            b = blocks.pop(); a = blocks.pop()
+            s, n = a[0] + b[0], a[1] + b[1]
+            blocks.append([s, n, s / n])
+    z = []
+    for b in blocks:
+        z.extend([b[2]] * b[1])
+    for i, (turn, _) in enumerate(items):
+        ax[0].annotate(f"T{turn}", xy=(z[i] + i * min_sep, 1.02),
+                       xycoords=("data", "axes fraction"),
                        ha="center", va="bottom", fontsize=7, color="0.4")
-        last_x = x
     fig.tight_layout()
     return fig, {"net_delta": net}
 
